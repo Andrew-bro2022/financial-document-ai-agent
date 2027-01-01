@@ -40,6 +40,17 @@ Open [Financial Document Explorer](http://127.0.0.1:5173). Select **Fictional ba
 
 The development API reloads when Python files under `src` change. After updating the project with an older API process still running, restart that process once so it loads the current source manifest schema.
 
+If the explorer cannot load reports, check the setup message and select **Reload reports** after fixing the cause.
+
+| Setup message | Recovery |
+| --- | --- |
+| Cannot reach FastAPI | Start Uvicorn on port 8000 with the command above. |
+| Database connection is not configured | Copy `.env.example` to `.env` or set a valid `FINANCIAL_AGENT_DATABASE_URL` for the API process. |
+| Cannot connect to PostgreSQL | Start the database and check the connection string. |
+| Report storage is not initialized or the selected corpus has no reports | Generate and ingest the [fictional reports](#run-locally) or [download and ingest the official reports](#add-the-official-reports). |
+
+Once a corpus is ready, an uncovered quarter can still return an insufficient-evidence answer with the reports needed for that question.
+
 ### Add the official reports
 
 ```powershell

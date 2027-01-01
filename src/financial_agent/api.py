@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from psycopg import Error as DatabaseError
+from psycopg.errors import UndefinedTable
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from .embeddings import MiniLM, ModelUnavailable
@@ -31,7 +32,18 @@ class Question(BaseModel):
 
 
 def api_connection():
-    conn = connect()
+    try:
+        conn = connect()
+    except ValueError as exc:
+        raise HTTPException(
+            503,
+            "Database connection is not configured. Check FINANCIAL_AGENT_DATABASE_URL in .env.",
+        ) from exc
+    except DatabaseError as exc:
+        raise HTTPException(
+            503,
+            "Cannot connect to PostgreSQL. Start the database and check the connection settings.",
+        ) from exc
     conn.autocommit = True
     return conn
 
@@ -55,9 +67,13 @@ def documents(corpus: Corpus = "demo"):
                 (corpus,),
             ).fetchall()
             return [row | {"pdf_url": document_url(row["id"], row["source_url"])} for row in rows]
-    except (ValueError, DatabaseError) as exc:
+    except UndefinedTable as exc:
         raise HTTPException(
-            503, "Database unavailable. Configure the connection and ingest PDFs."
+            503, "Report storage is not initialized. Follow the import steps to create its tables."
+        ) from exc
+    except DatabaseError as exc:
+        raise HTTPException(
+            503, "Could not list reports. Check the local database and API logs."
         ) from exc
 
 
