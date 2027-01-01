@@ -23,6 +23,8 @@ type Report = {
   id: string; institution: string; title: string; period: string; quarter_end: string;
   report_date: string; pdf_url: string;
 };
+type Catalog = { status: 'loading' } | { status: 'ready'; reports: Report[] }
+  | { status: 'error'; message: string };
 type Answer = {
   status: 'answered' | 'partial' | 'insufficient_evidence' | 'error';
   mode: Mode; mode_reason?: string; calculations: Calculation[]; evidence: Evidence[];
@@ -98,13 +100,28 @@ function examples(corpus: Corpus, reports: Report[] = [], bank = '', quarter = '
   return questions;
 }
 
+const apiUnavailable = 'Cannot reach FastAPI. Start the local API on 127.0.0.1:8000, then retry.';
+const readme = 'https://github.com/Andrew-bro2022/financial-document-ai-agent#';
+const importInstructions: Record<Corpus, string> = {
+  demo: readme + 'run-locally',
+  official: readme + 'add-the-official-reports',
+};
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch('/api' + path, init);
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new Error(typeof error.detail === 'string' ? error.detail : 'The local API could not complete this request.');
+  let response: Response;
+  try {
+    response = await fetch('/api' + path, init);
+  } catch (error) {
+    if (init?.signal?.aborted) throw error;
+    throw new Error(apiUnavailable);
   }
-  return response.json() as Promise<T>;
+  if (response.status === 502 || response.status === 504) throw new Error(apiUnavailable);
+  const body: unknown = await response.json().catch(() => undefined);
+  if (response.ok && body != null) return body as T;
+  if (body && typeof body === 'object' && 'detail' in body && typeof body.detail === 'string') {
+    throw new Error(body.detail);
+  }
+  throw new Error('The local API returned an unexpected response. Check the FastAPI terminal.');
 }
 
 const labels: Record<Answer['status'], string> = {
@@ -120,17 +137,19 @@ function App() {
   const [mode, setMode] = useState<Mode>('keyword');
   const [exampleLanguage, setExampleLanguage] = useState<ExampleLanguage>('en');
   const [question, setQuestion] = useState(examples('demo')[0].en);
-  const [reports, setReports] = useState<Report[]>([]);
+  const [catalog, setCatalog] = useState<Catalog>({ status: 'loading' });
+  const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [bank, setBank] = useState('');
   const [quarter, setQuarter] = useState('');
   const [baseline, setBaseline] = useState('');
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [selected, setSelected] = useState<Evidence | null>(null);
   const [error, setError] = useState('');
-  const [reportError, setReportError] = useState('');
   const [loading, setLoading] = useState(false);
   const latestAsk = useRef<AbortController | null>(null);
   const latestCitation = useRef<AbortController | null>(null);
+  const reports = catalog.status === 'ready' ? catalog.reports : [];
+  const noReports = catalog.status === 'ready' && reports.length === 0;
   const banks = [...new Set(reports.map((report) => report.institution))].sort();
   const quarters = [...new Set(reports.map((report) => report.period))];
   const filteredReports = reports.filter((report) =>
@@ -146,7 +165,7 @@ function App() {
       try {
         const rows = await request<Report[]>('/documents?corpus=' + corpus, { signal: controller.signal });
         if (controller.signal.aborted) return;
-        setReports(rows);
+        setCatalog({ status: 'ready', reports: rows });
         const initial = examples(corpus)[0];
         const loaded = examples(corpus, rows)[0];
         setQuestion((current) => {
@@ -155,12 +174,12 @@ function App() {
           return current;
         });
       } catch (err) {
-        if (!controller.signal.aborted) setReportError((err as Error).message);
+        if (!controller.signal.aborted) setCatalog({ status: 'error', message: (err as Error).message });
       }
     };
     void load();
     return () => controller.abort();
-  }, [corpus]);
+  }, [corpus, catalogAttempt]);
 
   function changeCorpus(next: Corpus) {
     if (next === corpus) return;
@@ -170,13 +189,17 @@ function App() {
     setQuestion(examples(next)[0][exampleLanguage]);
     setAnswer(null);
     setSelected(null);
-    setReports([]);
+    setCatalog({ status: 'loading' });
     setBank('');
     setQuarter('');
     setBaseline('');
-    setReportError('');
     setError('');
     setLoading(false);
+  }
+
+  function reloadReports() {
+    setCatalog({ status: 'loading' });
+    setCatalogAttempt((attempt) => attempt + 1);
   }
 
   function changeExampleLanguage(next: ExampleLanguage) {
@@ -221,6 +244,7 @@ function App() {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    if (!reports.length) return;
     latestAsk.current?.abort();
     latestCitation.current?.abort();
     const controller = new AbortController();
@@ -303,9 +327,19 @@ function App() {
             </div>
             <div className="actions">
               <label>Search mode <select value={mode} onChange={(event) => setMode(event.target.value as Mode)}><option value="keyword">Keyword</option><option value="vector">Vector</option><option value="hybrid">Hybrid</option></select></label>
-              <button className="primary" disabled={loading || !question.trim()}>{loading ? 'Checking reports…' : 'Run question'}</button>
+              <button className="primary" disabled={loading || !reports.length || !question.trim()}>{loading ? 'Checking reports…' : 'Run question'}</button>
             </div>
           </form>
+          {catalog.status === 'loading' && <p className="message muted" role="status">Loading available reports…</p>}
+          {(catalog.status === 'error' || noReports) && <section className="message" aria-label="Report setup">
+            {catalog.status === 'error'
+              ? <p className="error" role="alert">{catalog.message}</p>
+              : <p role="status">{corpus === 'demo' ? 'Generate and import the fictional reports to run this demo.' : 'Download and import the official reports to query this corpus.'}</p>}
+            <div className="setup-actions">
+              <button type="button" onClick={reloadReports}>Reload reports</button>
+              <a className="source-link" href={importInstructions[corpus]} target="_blank" rel="noreferrer">Local setup instructions ↗</a>
+            </div>
+          </section>}
           {error && <p className="message error" role="alert">{error}</p>}
           {answer && <section className="panel results" aria-live="polite">
             <div className="section-head"><h2>{labels[answer.status]}</h2><span className="mode">{answer.mode} search</span></div>
@@ -361,12 +395,10 @@ function App() {
               <blockquote>{selected.body}</blockquote>
               <a className="source-link" href={pdfLink(selected.pdf_url)} rel="noreferrer" target="_blank">Open PDF page ↗</a>
             </article>
-          ) : <p className="muted">Run a question to inspect the report page behind an answer.</p>}
-          <div className="report-list">
+          ) : reports.length > 0 && <p className="muted">Run a question to inspect the report page behind an answer.</p>}
+          {reports.length > 0 && <div className="report-list">
             <h3>Available reports</h3>
-            {reportError && <p className="error" role="alert">{reportError}</p>}
-            {!reportError && !reports.length && <p className="muted">No reports found in this corpus.</p>}
-            {reports.length > 0 && !filteredReports.length && <p className="muted">No reports match these filters.</p>}
+            {!filteredReports.length && <p className="muted">No reports match these filters.</p>}
             {filteredReports.map((report) => (
               <article className="report" key={report.id}>
                 <a className="source-link" href={pdfLink(report.pdf_url)} rel="noreferrer" target="_blank">
@@ -376,7 +408,7 @@ function App() {
                 <small>Published {report.report_date}</small>
               </article>
             ))}
-          </div>
+          </div>}
         </aside>
       </div>
     </main>

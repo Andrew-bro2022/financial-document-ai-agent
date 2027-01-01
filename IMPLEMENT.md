@@ -145,3 +145,10 @@ Browser preset verification passed the frontend production build and Chrome chec
 - [ ] Measure quality and cost with a configured real inference endpoint.
 
 Verification: 74 Python tests, Ruff checks and both existing keyword benchmarks passed. The keyword template baseline passed all eight cases, supported all eight returned claims and handled both evidence gaps. A controlled local HTTP run passed all four fictional cases and exercised accepted quotes, rejected quotes and a failed request. [Management generation evaluation](reports/portfolio-evaluation.md#management-generation-evaluation)
+
+## 14. Local startup diagnostics
+
+- [x] Distinguish an unreachable FastAPI server, unavailable PostgreSQL, uninitialized report tables and an empty corpus. Show recovery instructions and a retry control in the explorer.
+- [x] Verify that retrying the catalog keeps a typed question and that an uncovered quarter still produces an evidence gap once reports are loaded.
+
+Verification: 77 Python tests, Ruff and the frontend build passed. Chrome verified actual FastAPI and PostgreSQL outages, an empty corpus response, retry recovery and the five-bank answer with PDF evidence. A mobile-width check verified that a typed draft survived the retry and could be submitted afterward. [Local setup](README.md#open-the-evidence-explorer)
