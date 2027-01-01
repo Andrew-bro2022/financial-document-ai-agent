@@ -95,7 +95,7 @@ Boundary verification: all 61 Python tests, Ruff checks and the TypeScript build
 
 Clean-copy verification downloaded 12 PDFs directly. The BMO publisher connections failed on this host, so the run reused three original BMO PDFs from local storage after checking their manifest hashes. The downloader now reports failed sources and continues retrieving the others. All 61 Python tests passed after caching the pinned MiniLM model in the clean copy. Ruff, the frontend build, the three Chrome flows, the three-mode retrieval smoke test and both keyword benchmark suites also passed. The clean copy used separate loopback ports so the existing demo could keep running.
 
-Fixture-only verification on Windows passed 57 tests with four expected skips for official PDFs and MiniLM. The fixture benchmark passed 15/15 statuses, 16/16 citations, 4/4 calculations and 3/3 evidence gaps. A simulated incorrect status caused the workflow gate to fail. Hosted GitHub Actions execution awaits publication.
+Fixture-only verification on Windows passed 57 tests with four expected skips for official PDFs and MiniLM. The fixture benchmark passed 15/15 statuses, 16/16 citations, 4/4 calculations and 3/3 evidence gaps. A simulated incorrect status caused the workflow gate to fail. The first public main push passed the fixture workflow on GitHub Actions. [Initial hosted run](https://github.com/Andrew-bro2022/financial-document-ai-agent/actions/runs/53106158633)
 
 ## 8. Publisher edition checks
 
