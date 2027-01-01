@@ -4,14 +4,16 @@ from contextlib import contextmanager
 from copy import deepcopy
 from decimal import Decimal
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
 from financial_agent import api
+from financial_agent.generation import ExtractiveModel
 from financial_agent.ingest import ParseError
 from financial_agent.models import ROOT, load_sources
 from financial_agent.official import parse_official
-from financial_agent.portfolio_eval import claim_supported, required_evidence
+from financial_agent.portfolio_eval import claim_supported, evaluate_portfolio, required_evidence
 from financial_agent.storage import import_report
 from financial_agent.workflow import DEMO_MANAGEMENT, DEMO_QUESTION, answer_question, parse_question
 
@@ -311,6 +313,69 @@ def test_generation_accepts_a_supported_source_sentence(seeded_db):
     assert result["status"] == "answered"
     assert result["generation"] == "model-selected-quote"
     assert all(claim["evidence_ids"] for claim in result["claims"])
+
+
+def test_management_evaluation_measures_quotes_fallbacks_and_reported_usage(seeded_db, monkeypatch):
+    calls = []
+
+    def reply(request):
+        message = json.loads(request.content)["messages"][1]["content"]
+        excerpt = json.loads(message)["excerpt"]
+        calls.append(excerpt)
+        if len(calls) == 3:
+            return httpx.Response(503)
+        quote = (
+            "Management attributed the change to an invented reason."
+            if len(calls) == 2
+            else excerpt
+        )
+        return httpx.Response(
+            200,
+            json={
+                "choices": [{"message": {"content": json.dumps({"quote": quote})}}],
+                "usage": {"prompt_tokens": 48, "completion_tokens": 20} if len(calls) < 3 else {},
+            },
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(reply)) as client:
+        monkeypatch.setattr(httpx, "post", client.post)
+        model = evaluate_portfolio(
+            seeded_db,
+            "demo",
+            "all",
+            "keyword",
+            None,
+            None,
+            ExtractiveModel("http://localhost/v1/chat/completions", "test"),
+            management_only=True,
+        )
+    template = evaluate_portfolio(
+        seeded_db, "demo", "all", "keyword", None, None, management_only=True
+    )
+
+    for result in (template, model):
+        assert result["question_scope"] == "management"
+        assert result["expected_status"] == {"passed": 4, "total": 4}
+        assert result["citation_support"] == {"passed": 4, "total": 4}
+        assert result["missing_evidence"]["passed"] == 1
+        assert result["missing_evidence"]["total"] == 1
+
+    assert len(calls) == 4
+    metrics = model["generation_metrics"]
+    assert metrics["model_requests"] == 4
+    assert metrics["returned_model_quotes"] == 2
+    assert metrics["returned_template_fallbacks"] == 2
+    assert metrics["fallback_rate"] == 0.5
+    assert metrics["model_quote_support"] == {"passed": 2, "total": 2}
+    assert metrics["reported_token_usage"] == {
+        "input_tokens": {"reported_requests": 2, "total": 96},
+        "output_tokens": {"reported_requests": 2, "total": 40},
+    }
+    assert metrics["model_request_ms"]["p95"] >= metrics["model_request_ms"]["p50"] >= 0
+    assert model["external_inference_cost"] is None
+    assert template["generation_metrics"]["model_requests"] == 0
+    assert template["generation_metrics"]["returned_template_quotes"] == 4
+    assert template["external_inference_cost"] == 0
 
 
 @pytest.mark.parametrize("change", ["wrong_amount", "wrong_currency", "mixed_entity"])

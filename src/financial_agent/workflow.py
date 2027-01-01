@@ -16,7 +16,7 @@ from langgraph.runtime import Runtime
 from psycopg import Connection, DatabaseError
 
 from .embeddings import MODEL_KEY, MiniLM, index_active_evidence
-from .generation import ExtractiveModel
+from .generation import QuoteSelector
 from .ingest import COLUMN, ROW, ParseError, parse_amount
 from .metrics import compare, display
 from .models import METRICS, load_sources, previous_year
@@ -490,7 +490,7 @@ class QueryContext:
     conn: Connection
     retriever: Retriever
     mode_reason: str | None
-    generator: ExtractiveModel | None
+    generator: QuoteSelector | None
 
 
 def _parse_node(state: QueryState):
@@ -601,7 +601,7 @@ def answer_question(
     *,
     mode_reason: str | None = None,
     corpus: str = "demo",
-    generator: ExtractiveModel | None = None,
+    generator: QuoteSelector | None = None,
 ) -> dict:
     start = perf_counter()
     try:

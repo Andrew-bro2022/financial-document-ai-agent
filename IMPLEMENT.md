@@ -135,3 +135,11 @@ Verification: 67 Python tests, Ruff checks and both existing keyword benchmark s
 Verification: 73 Python tests, Ruff checks and both existing keyword benchmarks passed. All ten language pairs returned identical API results in keyword, vector and hybrid modes. Chrome verified a French RBC comparison and its original PDF link. The CLI produced the same cross-quarter result, and the MCP stdio test verified French input against the English fixture answer. [Language parity results](reports/portfolio-evaluation.md#english-and-french-query-parity)
 
 Browser preset verification passed the frontend production build and Chrome checks for English and French answer parity, draft preservation, corpus switching during report loading, both comparison metrics, management evidence, the uncovered-quarter response and the mobile layout.
+
+## 13. Management generation evaluation
+
+- [x] Add a management-only evaluation that runs the same labelled cases in template and model modes, including questions with evidence gaps.
+- [x] Verify citation support, accepted model quotes, fallback counts, latency and partial token reporting using a controlled endpoint.
+- [ ] Measure quality and cost with a configured real inference endpoint.
+
+Verification: 74 Python tests, Ruff checks and both existing keyword benchmarks passed. The keyword template baseline passed all eight cases, supported all eight returned claims and handled both evidence gaps. A controlled local HTTP run passed all four fictional cases and exercised accepted quotes, rejected quotes and a failed request. [Management generation evaluation](reports/portfolio-evaluation.md#management-generation-evaluation)
