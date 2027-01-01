@@ -74,7 +74,7 @@ For a management explanation, try **How did management explain the change in rep
 
 ### Ask in French
 
-In the browser, set **Example language** to **Français** and select an example. The examples use the selected bank, fiscal quarter and comparison quarter. If the question field contains a draft you typed, switching the example language leaves it in place.
+In the browser, set **Example language** to **Français** and select an example. The examples use the selected bank, fiscal quarter and comparison quarter. If the question field contains a draft you typed, switching the example language leaves it in place. [French example with PDF evidence](reports/french-examples.png)
 
 You can also enter a French question directly in the browser, CLI or MCP tool. Select the official corpus for the examples below. Specify the bank, reported metric and fiscal quarter. Write the quarter as `T2 2025`, `T2 de l’exercice 2025` or `FY2025 Q2`. Separate bank names with commas or `et`.
 
