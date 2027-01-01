@@ -1,0 +1,263 @@
+[
+  {
+    "id": "expanded-yoy-income-q1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q1?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "5131", "prior": "3582", "delta": "1549.00", "yoy_pct": "43.24", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q1", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "993", "prior": "2199", "delta": "-1206.00", "yoy_pct": "-54.84", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q1", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "2793", "prior": "2824", "delta": "-31.00", "yoy_pct": "-1.10", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q1", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "2138", "prior": "1292", "delta": "846.00", "yoy_pct": "65.48", "page": 43, "printed_page": 43, "source_id": "bmo-fy2025-q1", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "2171", "prior": "1728", "delta": "443.00", "yoy_pct": "25.64", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q1", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-income-q2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "4390", "prior": "3950", "delta": "440.00", "yoy_pct": "11.14", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q2" },
+      { "institution": "Scotiabank", "current": "2032", "prior": "2092", "delta": "-60.00", "yoy_pct": "-2.87", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q2" },
+      { "institution": "TD", "current": "11129", "prior": "2564", "delta": "8565.00", "yoy_pct": "334.05", "page": 10, "printed_page": 10, "source_id": "td-fy2025-q2", "prior_page": 10, "prior_printed_page": 10, "prior_source_id": "td-fy2025-q2" },
+      { "institution": "BMO", "current": "1962", "prior": "1866", "delta": "96.00", "yoy_pct": "5.14", "page": 44, "printed_page": 44, "source_id": "bmo-fy2025-q2", "prior_page": 44, "prior_printed_page": 44, "prior_source_id": "bmo-fy2025-q2" },
+      { "institution": "CIBC", "current": "2007", "prior": "1749", "delta": "258.00", "yoy_pct": "14.75", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q2", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q2" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-income-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "5414", "prior": "4486", "delta": "928.00", "yoy_pct": "20.69", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 5, "prior_printed_page": 5, "prior_source_id": "rbc-fy2025-q3" },
+      { "institution": "Scotiabank", "current": "2527", "prior": "1912", "delta": "615.00", "yoy_pct": "32.17", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q3" },
+      { "institution": "TD", "current": "3336", "prior": "-181", "delta": "3517.00", "yoy_pct": null, "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q3" },
+      { "institution": "BMO", "current": "2330", "prior": "1865", "delta": "465.00", "yoy_pct": "24.93", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 47, "prior_printed_page": 47, "prior_source_id": "bmo-fy2025-q3" },
+      { "institution": "CIBC", "current": "2096", "prior": "1795", "delta": "301.00", "yoy_pct": "16.77", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q3" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-revenue-q1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did total revenue change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q1?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "16739", "prior": "13485", "delta": "3254.00", "yoy_pct": "24.13", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q1", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "9372", "prior": "8433", "delta": "939.00", "yoy_pct": "11.13", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q1", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "14049", "prior": "13714", "delta": "335.00", "yoy_pct": "2.44", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q1", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "9266", "prior": "7672", "delta": "1594.00", "yoy_pct": "20.78", "page": 43, "printed_page": 43, "source_id": "bmo-fy2025-q1", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "7281", "prior": "6221", "delta": "1060.00", "yoy_pct": "17.04", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q1", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-revenue-q2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did total revenue change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "15672", "prior": "14154", "delta": "1518.00", "yoy_pct": "10.72", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q2" },
+      { "institution": "Scotiabank", "current": "9080", "prior": "8347", "delta": "733.00", "yoy_pct": "8.78", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q2" },
+      { "institution": "TD", "current": "22937", "prior": "13819", "delta": "9118.00", "yoy_pct": "65.98", "page": 10, "printed_page": 10, "source_id": "td-fy2025-q2", "prior_page": 10, "prior_printed_page": 10, "prior_source_id": "td-fy2025-q2" },
+      { "institution": "BMO", "current": "8679", "prior": "7974", "delta": "705.00", "yoy_pct": "8.84", "page": 44, "printed_page": 44, "source_id": "bmo-fy2025-q2", "prior_page": 44, "prior_printed_page": 44, "prior_source_id": "bmo-fy2025-q2" },
+      { "institution": "CIBC", "current": "7022", "prior": "6164", "delta": "858.00", "yoy_pct": "13.92", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q2", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q2" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-revenue-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did total revenue change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "16985", "prior": "14631", "delta": "2354.00", "yoy_pct": "16.09", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 5, "prior_printed_page": 5, "prior_source_id": "rbc-fy2025-q3" },
+      { "institution": "Scotiabank", "current": "9486", "prior": "8364", "delta": "1122.00", "yoy_pct": "13.41", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q3" },
+      { "institution": "TD", "current": "15297", "prior": "14176", "delta": "1121.00", "yoy_pct": "7.91", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q3" },
+      { "institution": "BMO", "current": "8988", "prior": "8192", "delta": "796.00", "yoy_pct": "9.72", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 47, "prior_printed_page": 47, "prior_source_id": "bmo-fy2025-q3" },
+      { "institution": "CIBC", "current": "7254", "prior": "6604", "delta": "650.00", "yoy_pct": "9.84", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q3" }
+    ]
+  },
+  {
+    "id": "expanded-cross-income-q1-q2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did reported net income change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q1 to FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "4390", "prior": "5131", "delta": "-741.00", "change_pct": "-14.44", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "2032", "prior": "993", "delta": "1039.00", "change_pct": "104.63", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "11129", "prior": "2793", "delta": "8336.00", "change_pct": "298.46", "page": 10, "printed_page": 10, "source_id": "td-fy2025-q2", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "1962", "prior": "2138", "delta": "-176.00", "change_pct": "-8.23", "page": 44, "printed_page": 44, "source_id": "bmo-fy2025-q2", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "2007", "prior": "2171", "delta": "-164.00", "change_pct": "-7.55", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q2", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-cross-income-q2-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did reported net income change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q2 to FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "5414", "prior": "4390", "delta": "1024.00", "change_pct": "23.33", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q2" },
+      { "institution": "Scotiabank", "current": "2527", "prior": "2032", "delta": "495.00", "change_pct": "24.36", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q2" },
+      { "institution": "TD", "current": "3336", "prior": "11129", "delta": "-7793.00", "change_pct": "-70.02", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 10, "prior_printed_page": 10, "prior_source_id": "td-fy2025-q2" },
+      { "institution": "BMO", "current": "2330", "prior": "1962", "delta": "368.00", "change_pct": "18.76", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 44, "prior_printed_page": 44, "prior_source_id": "bmo-fy2025-q2" },
+      { "institution": "CIBC", "current": "2096", "prior": "2007", "delta": "89.00", "change_pct": "4.43", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q2" }
+    ]
+  },
+  {
+    "id": "expanded-cross-income-q1-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did reported net income change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q1 to FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "5414", "prior": "5131", "delta": "283.00", "change_pct": "5.52", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "2527", "prior": "993", "delta": "1534.00", "change_pct": "154.48", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "3336", "prior": "2793", "delta": "543.00", "change_pct": "19.44", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "2330", "prior": "2138", "delta": "192.00", "change_pct": "8.98", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "2096", "prior": "2171", "delta": "-75.00", "change_pct": "-3.45", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-cross-revenue-q1-q2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did total revenue change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q1 to FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "15672", "prior": "16739", "delta": "-1067.00", "change_pct": "-6.37", "page": 4, "printed_page": 4, "source_id": "rbc-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "9080", "prior": "9372", "delta": "-292.00", "change_pct": "-3.12", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q2", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "22937", "prior": "14049", "delta": "8888.00", "change_pct": "63.26", "page": 10, "printed_page": 10, "source_id": "td-fy2025-q2", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "8679", "prior": "9266", "delta": "-587.00", "change_pct": "-6.33", "page": 44, "printed_page": 44, "source_id": "bmo-fy2025-q2", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "7022", "prior": "7281", "delta": "-259.00", "change_pct": "-3.56", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q2", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-cross-revenue-q2-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did total revenue change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q2 to FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "16985", "prior": "15672", "delta": "1313.00", "change_pct": "8.38", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q2" },
+      { "institution": "Scotiabank", "current": "9486", "prior": "9080", "delta": "406.00", "change_pct": "4.47", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q2" },
+      { "institution": "TD", "current": "15297", "prior": "22937", "delta": "-7640.00", "change_pct": "-33.31", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 10, "prior_printed_page": 10, "prior_source_id": "td-fy2025-q2" },
+      { "institution": "BMO", "current": "8988", "prior": "8679", "delta": "309.00", "change_pct": "3.56", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 44, "prior_printed_page": 44, "prior_source_id": "bmo-fy2025-q2" },
+      { "institution": "CIBC", "current": "7254", "prior": "7022", "delta": "232.00", "change_pct": "3.30", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q2" }
+    ]
+  },
+  {
+    "id": "expanded-cross-revenue-q1-q3",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did total revenue change for RBC, Scotiabank, TD, BMO, and CIBC from FY2025 Q1 to FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "16985", "prior": "16739", "delta": "246.00", "change_pct": "1.47", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q1" },
+      { "institution": "Scotiabank", "current": "9486", "prior": "9372", "delta": "114.00", "change_pct": "1.22", "page": 4, "printed_page": 4, "source_id": "scotiabank-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "scotiabank-fy2025-q1" },
+      { "institution": "TD", "current": "15297", "prior": "14049", "delta": "1248.00", "change_pct": "8.88", "page": 9, "printed_page": 9, "source_id": "td-fy2025-q3", "prior_page": 9, "prior_printed_page": 9, "prior_source_id": "td-fy2025-q1" },
+      { "institution": "BMO", "current": "8988", "prior": "9266", "delta": "-278.00", "change_pct": "-3.00", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" },
+      { "institution": "CIBC", "current": "7254", "prior": "7281", "delta": "-27.00", "change_pct": "-0.37", "page": 5, "printed_page": 2, "source_id": "cibc-fy2025-q3", "prior_page": 5, "prior_printed_page": 2, "prior_source_id": "cibc-fy2025-q1" }
+    ]
+  },
+  {
+    "id": "expanded-rbc-baseline",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did reported net income change for RBC from FY2025 Q2 to FY2025 Q3?",
+    "status": "answered",
+    "expected": [
+      { "institution": "RBC", "current": "5414", "prior": "4390", "delta": "1024.00", "change_pct": "23.33", "page": 5, "printed_page": 5, "source_id": "rbc-fy2025-q3", "prior_page": 4, "prior_printed_page": 4, "prior_source_id": "rbc-fy2025-q2" }
+    ]
+  },
+  {
+    "id": "expanded-partial-bank",
+    "split": "development",
+    "corpus": "official",
+    "kind": "quarter_comparison",
+    "question": "How did total revenue change for Bank of Montreal and Cedar Bank from FY2025 Q1 to FY2025 Q3?",
+    "status": "partial",
+    "expected": [
+      { "institution": "BMO", "current": "8988", "prior": "9266", "delta": "-278.00", "change_pct": "-3.00", "page": 47, "printed_page": 47, "source_id": "bmo-fy2025-q3", "prior_page": 43, "prior_printed_page": 43, "prior_source_id": "bmo-fy2025-q1" }
+    ],
+    "missing": [
+      { "institution": "Cedar Bank", "report_period": "FY2025 Q3" },
+      { "institution": "Cedar Bank", "report_period": "FY2025 Q1" }
+    ]
+  },
+  {
+    "id": "expanded-yoy-missing-quarter",
+    "split": "development",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "How did reported net income change year over year for RBC, Scotiabank, TD, BMO, and CIBC in FY2025 Q4?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      { "institution": "RBC", "report_period": "FY2025 Q4" },
+      { "institution": "Scotiabank", "report_period": "FY2025 Q4" },
+      { "institution": "TD", "report_period": "FY2025 Q4" },
+      { "institution": "BMO", "report_period": "FY2025 Q4" },
+      { "institution": "CIBC", "report_period": "FY2025 Q4" }
+    ]
+  },
+  {
+    "id": "expanded-original-baseline-missing",
+    "split": "development",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "How did total revenue change for CIBC from FY2024 Q3 to FY2025 Q3?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      { "institution": "CIBC", "report_period": "FY2024 Q3" }
+    ]
+  },
+  {
+    "id": "expanded-both-originals-missing",
+    "split": "development",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "How did reported net income change for TD from FY2024 Q4 to FY2025 Q4?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      { "institution": "TD", "report_period": "FY2025 Q4" },
+      { "institution": "TD", "report_period": "FY2024 Q4" }
+    ]
+  },
+  {
+    "id": "expanded-partial-management",
+    "split": "development",
+    "corpus": "official",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for BMO and CIBC in FY2025 Q2 to?",
+    "status": "partial",
+    "expected": [
+      { "institution": "BMO", "page": 12, "printed_page": 12, "source_id": "bmo-fy2025-q2", "excerpt_includes": "FDIC special assessment" }
+    ],
+    "missing": [
+      { "institution": "CIBC", "report_period": "FY2025 Q2" }
+    ]
+  }
+]

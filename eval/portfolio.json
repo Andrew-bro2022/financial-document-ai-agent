@@ -1,0 +1,512 @@
+[
+  {
+    "id": "demo-fact-net-income-1",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "fact",
+    "question": "What was reported net income for Maple Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "1200",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-fact-net-income-2",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "fact",
+    "question": "What was reported net income for Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Harbour Bank",
+        "current": "900",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-yoy-net-income-1",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for Maple Bank and Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "1200",
+        "prior": "1000",
+        "delta": "200.00",
+        "yoy_pct": "20.00",
+        "page": 1
+      },
+      {
+        "institution": "Harbour Bank",
+        "current": "900",
+        "prior": "1000",
+        "delta": "-100.00",
+        "yoy_pct": "-10.00",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-yoy-net-income-2",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for Maple Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "1200",
+        "prior": "1000",
+        "delta": "200.00",
+        "yoy_pct": "20.00",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-fact-total-revenue-1",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "fact",
+    "question": "What was reported total revenue for Maple Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "4100",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-fact-total-revenue-2",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "fact",
+    "question": "What was reported total revenue for Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Harbour Bank",
+        "current": "3500",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-yoy-total-revenue-1",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "comparison",
+    "question": "How did reported total revenue change year over year for Maple Bank and Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "4100",
+        "prior": "3900",
+        "delta": "200.00",
+        "yoy_pct": "5.13",
+        "page": 2
+      },
+      {
+        "institution": "Harbour Bank",
+        "current": "3500",
+        "prior": "3600",
+        "delta": "-100.00",
+        "yoy_pct": "-2.78",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-yoy-total-revenue-2",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "comparison",
+    "question": "How did reported total revenue change year over year for Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Harbour Bank",
+        "current": "3500",
+        "prior": "3600",
+        "delta": "-100.00",
+        "yoy_pct": "-2.78",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-fact-both",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "fact",
+    "question": "What was reported net income for Maple Bank and Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "current": "1200",
+        "page": 1
+      },
+      {
+        "institution": "Harbour Bank",
+        "current": "900",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "id": "demo-explanation-1",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for Maple Bank in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "excerpt_includes": "credit losses",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-explanation-2",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for Harbour Bank in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Harbour Bank",
+        "excerpt_includes": "operating expenses",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-explanation-3",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for Maple Bank and Harbour Bank in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Maple Bank",
+        "excerpt_includes": "credit losses",
+        "page": 2
+      },
+      {
+        "institution": "Harbour Bank",
+        "excerpt_includes": "operating expenses",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "id": "demo-missing-1",
+    "split": "development",
+    "corpus": "demo",
+    "kind": "missing",
+    "question": "How did reported net income change year over year for Maple Bank and Harbour Bank in FY2026 Q4?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "Maple Bank",
+      "Harbour Bank"
+    ]
+  },
+  {
+    "id": "demo-missing-2",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "missing",
+    "question": "What was reported net income for Maple Bank in FY2024 Q2?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "Maple Bank"
+    ]
+  },
+  {
+    "id": "demo-missing-3",
+    "split": "holdout",
+    "corpus": "demo",
+    "kind": "missing",
+    "question": "What did management attribute the change in reported total revenue for Harbour Bank in FY2025 Q2 to?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "Harbour Bank"
+    ]
+  },
+  {
+    "id": "official-fact-net-income-1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "fact",
+    "question": "What was reported net income for RBC in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "4390",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-fact-net-income-2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "fact",
+    "question": "What was reported net income for Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Scotiabank",
+        "current": "2032",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-yoy-net-income-1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for RBC and Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "4390",
+        "prior": "3950",
+        "delta": "440.00",
+        "yoy_pct": "11.14",
+        "page": 4
+      },
+      {
+        "institution": "Scotiabank",
+        "current": "2032",
+        "prior": "2092",
+        "delta": "-60.00",
+        "yoy_pct": "-2.87",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-yoy-net-income-2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported net income change year over year for RBC in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "4390",
+        "prior": "3950",
+        "delta": "440.00",
+        "yoy_pct": "11.14",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-fact-total-revenue-1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "fact",
+    "question": "What was reported total revenue for RBC in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "15672",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-fact-total-revenue-2",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "fact",
+    "question": "What was reported total revenue for Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Scotiabank",
+        "current": "9080",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-yoy-total-revenue-1",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported total revenue change year over year for RBC and Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "15672",
+        "prior": "14154",
+        "delta": "1518.00",
+        "yoy_pct": "10.72",
+        "page": 4
+      },
+      {
+        "institution": "Scotiabank",
+        "current": "9080",
+        "prior": "8347",
+        "delta": "733.00",
+        "yoy_pct": "8.78",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-yoy-total-revenue-2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "comparison",
+    "question": "How did reported total revenue change year over year for Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Scotiabank",
+        "current": "9080",
+        "prior": "8347",
+        "delta": "733.00",
+        "yoy_pct": "8.78",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-fact-both",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "fact",
+    "question": "What was reported total revenue for RBC and Scotiabank in FY2025 Q2?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "current": "15672",
+        "page": 4
+      },
+      {
+        "institution": "Scotiabank",
+        "current": "9080",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "id": "official-explanation-1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for RBC in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "excerpt_includes": "Capital Markets",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "id": "official-explanation-2",
+    "split": "development",
+    "corpus": "official",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for Scotiabank in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "Scotiabank",
+        "excerpt_includes": "non-interest expenses",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "official-explanation-3",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "management",
+    "question": "What did management attribute the change in reported net income for RBC and Scotiabank in FY2025 Q2 to?",
+    "status": "answered",
+    "expected": [
+      {
+        "institution": "RBC",
+        "excerpt_includes": "Capital Markets",
+        "page": 8
+      },
+      {
+        "institution": "Scotiabank",
+        "excerpt_includes": "non-interest expenses",
+        "page": 18
+      }
+    ]
+  },
+  {
+    "id": "official-missing-1",
+    "split": "development",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "How did reported net income change year over year for RBC and Scotiabank in FY2026 Q4?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "RBC",
+      "Scotiabank"
+    ]
+  },
+  {
+    "id": "official-missing-2",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "What was reported net income for RBC in FY2024 Q2?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "RBC"
+    ]
+  },
+  {
+    "id": "official-missing-3",
+    "split": "holdout",
+    "corpus": "official",
+    "kind": "missing",
+    "question": "What did management attribute the change in reported total revenue for Scotiabank in FY2025 Q2 to?",
+    "status": "insufficient_evidence",
+    "expected": [],
+    "missing": [
+      "Scotiabank"
+    ]
+  }
+]

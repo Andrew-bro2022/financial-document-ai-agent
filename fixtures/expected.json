@@ -1,0 +1,12 @@
+{
+  "Maple Bank": {
+    "net_income": {"current": "1200", "prior": "1000", "delta": "200.00", "yoy_pct": "20.00", "page": 1},
+    "total_revenue": {"current": "4100", "prior": "3900", "delta": "200.00", "yoy_pct": "5.13", "page": 2},
+    "management_page": 2
+  },
+  "Harbour Bank": {
+    "net_income": {"current": "900", "prior": "1000", "delta": "-100.00", "yoy_pct": "-10.00", "page": 1},
+    "total_revenue": {"current": "3500", "prior": "3600", "delta": "-100.00", "yoy_pct": "-2.78", "page": 2},
+    "management_page": 2
+  }
+}

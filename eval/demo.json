@@ -1,0 +1,132 @@
+[
+  {
+    "id": "two-bank-income",
+    "question": "How did reported net income change year over year for Maple Bank and Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "required": [
+      [
+        "Maple Bank",
+        1,
+        "FY2025 Q2 Quarter"
+      ],
+      [
+        "Maple Bank",
+        1,
+        "FY2024 Q2 Quarter"
+      ],
+      [
+        "Harbour Bank",
+        1,
+        "FY2025 Q2 Quarter"
+      ],
+      [
+        "Harbour Bank",
+        1,
+        "FY2024 Q2 Quarter"
+      ]
+    ],
+    "calculations": {
+      "Maple Bank": [
+        "1200",
+        "1000",
+        "200.00",
+        "20.00"
+      ],
+      "Harbour Bank": [
+        "900",
+        "1000",
+        "-100.00",
+        "-10.00"
+      ]
+    }
+  },
+  {
+    "id": "two-bank-cross-page-revenue",
+    "question": "How did total revenue change year over year for Maple Bank and Harbour Bank in FY2025 Q2?",
+    "status": "answered",
+    "required": [
+      [
+        "Maple Bank",
+        2,
+        "FY2025 Q2 Quarter"
+      ],
+      [
+        "Maple Bank",
+        2,
+        "FY2024 Q2 Quarter"
+      ],
+      [
+        "Harbour Bank",
+        2,
+        "FY2025 Q2 Quarter"
+      ],
+      [
+        "Harbour Bank",
+        2,
+        "FY2024 Q2 Quarter"
+      ]
+    ],
+    "calculations": {
+      "Maple Bank": [
+        "4100",
+        "3900",
+        "200.00",
+        "5.13"
+      ],
+      "Harbour Bank": [
+        "3500",
+        "3600",
+        "-100.00",
+        "-2.78"
+      ]
+    }
+  },
+  {
+    "id": "single-fact",
+    "question": "What was reported net income for Maple Bank in FY2025 Q2?",
+    "status": "answered",
+    "required": [
+      [
+        "Maple Bank",
+        1,
+        "FY2025 Q2 Quarter"
+      ]
+    ]
+  },
+  {
+    "id": "management-paraphrase",
+    "question": "What did management attribute the change in reported net income for Maple Bank and Harbour Bank in FY2025 Q2 to?",
+    "retrieval_text": "What did executives attribute the change to?",
+    "status": "answered",
+    "required": [
+      [
+        "Maple Bank",
+        2,
+        null
+      ],
+      [
+        "Harbour Bank",
+        2,
+        null
+      ]
+    ]
+  },
+  {
+    "id": "uncovered-quarter",
+    "question": "How did reported net income change year over year for Maple Bank and Harbour Bank in FY2026 Q4?",
+    "status": "insufficient_evidence",
+    "required": []
+  },
+  {
+    "id": "unknown-bank",
+    "question": "What was reported net income for Cedar Bank and Maple Bank in FY2025 Q2?",
+    "status": "partial",
+    "required": [
+      [
+        "Maple Bank",
+        1,
+        "FY2025 Q2 Quarter"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "maple-fy2025-q2",
+    "institution": "Maple Bank",
+    "period": "FY2025 Q2",
+    "quarter_end": "2025-04-30",
+    "report_date": "2025-05-28",
+    "title": "Maple Bank Second Quarter 2025 Report",
+    "file": "maple-fy2025-q2.pdf"
+  },
+  {
+    "id": "harbour-fy2025-q2",
+    "institution": "Harbour Bank",
+    "period": "FY2025 Q2",
+    "quarter_end": "2025-04-30",
+    "report_date": "2025-05-29",
+    "title": "Harbour Bank Second Quarter 2025 Report",
+    "file": "harbour-fy2025-q2.pdf"
+  }
+]

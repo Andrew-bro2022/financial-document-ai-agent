@@ -1,0 +1,45 @@
+[project]
+name = "financial-document-ai-agent"
+version = "0.1.0"
+description = "Evidence-linked comparisons of quarterly bank reports"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "pymupdf>=1.26,<2",
+    "python-dotenv>=1,<2",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "langgraph>=1,<2",
+    "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2.3,<3"]
+vector = [
+    "huggingface-hub>=1,<2",
+    "numpy>=2,<3",
+    "onnxruntime>=1.22,<2",
+    "tokenizers>=0.22,<1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[build-system]
+requires = ["hatchling==1.29.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/financial_agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

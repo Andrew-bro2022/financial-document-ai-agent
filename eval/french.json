@@ -1,0 +1,42 @@
+[
+  {
+    "reference_id": "demo-fact-net-income-1",
+    "question": "Quel était le résultat net déclaré pour Maple Bank au T2 2025 ?"
+  },
+  {
+    "reference_id": "demo-yoy-total-revenue-1",
+    "question": "Comment les revenus totaux déclarés ont-ils évolué sur un an pour Maple Bank et Harbour Bank au T2 2025 ?"
+  },
+  {
+    "reference_id": "demo-explanation-3",
+    "question": "Comment la direction a-t-elle expliqué la variation du bénéfice net déclaré pour Maple Bank et Harbour Bank au T2 de l’exercice 2025 ?"
+  },
+  {
+    "reference_id": "demo-missing-2",
+    "question": "Quel était le bénéfice net déclaré pour Maple Bank en FY2024 Q2 ?"
+  },
+  {
+    "reference_id": "expanded-yoy-income-q2",
+    "question": "Comment le bénéfice net déclaré a-t-il évolué d’une année à l’autre pour la Banque Royale du Canada, la Banque Scotia, le Groupe Banque TD, la Banque de Montréal et la Banque Canadienne Impériale de Commerce au T2 2025 ?"
+  },
+  {
+    "reference_id": "expanded-rbc-baseline",
+    "question": "Comment le bénéfice net déclaré a-t-il évolué pour RBC du T2 2025 au T3 2025 ?"
+  },
+  {
+    "reference_id": "official-fact-total-revenue-2",
+    "question": "Quels étaient les revenus totaux pour la Banque Scotia au T2 2025 ?"
+  },
+  {
+    "reference_id": "expanded-partial-management",
+    "question": "Comment la direction a-t-elle expliqué la variation du résultat net déclaré pour la Banque de Montréal et la CIBC au T2 2025 ?"
+  },
+  {
+    "reference_id": "expanded-original-baseline-missing",
+    "question": "Comment le revenu total a-t-il évolué pour CIBC du T3 de l’exercice 2024 au T3 de l’exercice 2025 ?"
+  },
+  {
+    "reference_id": "expanded-yoy-missing-quarter",
+    "question": "Comment le bénéfice net déclaré a-t-il évolué sur un an pour RBC, Scotiabank, TD, BMO et CIBC au T4 2025 ?"
+  }
+]

@@ -1,0 +1,69 @@
+name: Fixture checks
+on:
+  push:
+  pull_request:
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.2-pg17
+        env:
+          POSTGRES_DB: financial_agent
+          POSTGRES_USER: financial_agent
+          POSTGRES_PASSWORD: local-demo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U financial_agent"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 12
+    env:
+      FINANCIAL_AGENT_DATABASE_URL: postgresql://financial_agent:local-demo@localhost:5432/financial_agent
+      FINANCIAL_AGENT_TEST_DATABASE_URL: postgresql://financial_agent:local-demo@localhost:5432/financial_agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.14.0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: uv sync --locked --python 3.13
+      - run: uv run --locked ruff check src fixtures tests
+      - run: uv run --locked ruff format --check src fixtures tests
+      - run: uv run --locked --extra mcp python -m pytest -q
+      - run: uv run --locked python fixtures/generate.py
+      - run: uv run --locked python -m financial_agent ingest
+      - run: uv run --locked python -m financial_agent demo
+      - name: Verify the fictional benchmark
+        run: |
+          uv run --locked python - <<'PY'
+          import json
+          import subprocess
+          import sys
+
+          results = json.loads(subprocess.check_output([
+              sys.executable, "-m", "financial_agent", "evaluate",
+              "--suite", "portfolio", "--corpus", "demo", "--mode", "keyword",
+          ]))
+          expected = {
+              "expected_status": 15,
+              "citation_support": 16,
+              "calculation_correctness": 4,
+              "missing_evidence": 3,
+          }
+          for metric, total in expected.items():
+              score = results[metric]
+              print(f"{metric}: {score['passed']}/{score['total']}")
+              if score["passed"] != total or score["total"] != total:
+                  sys.exit(f"{metric} did not pass all {total} expected checks")
+          PY
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
