@@ -6,7 +6,9 @@ Compare reported net income and revenue for RBC, Scotiabank, TD, BMO and CIBC ac
 
 [Latest release](https://github.com/Andrew-bro2022/financial-document-ai-agent/releases/latest) · [Run locally](#run-locally) · [Try three queries](#try-three-queries) · [Architecture](reports/architecture.md) · [Evaluation summary](reports/portfolio-evaluation.md#results-at-a-glance)
 
-![FY2025 Q2 net income comparison for five Canadian banks with RBC source evidence](reports/demo-screenshot.png)
+[![Play the Financial Document AI Agent demo on YouTube](reports/demo-video-cover.png)](https://youtu.be/mzkDZEh9FsA)
+
+[Watch the 70-second demo on YouTube](https://youtu.be/mzkDZEh9FsA) · [View the five-bank comparison screenshot](reports/demo-screenshot.png)
 
 ## Run locally
 
