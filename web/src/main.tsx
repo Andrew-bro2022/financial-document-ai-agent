@@ -5,6 +5,7 @@ import './style.css';
 
 type Corpus = 'demo' | 'official';
 type Mode = 'keyword' | 'vector' | 'hybrid';
+type ExampleLanguage = 'en' | 'fr';
 type InputFact = { amount: string; period: string; evidence_id: string };
 type Calculation = {
   institution: string; currency: string; unit: string; current: InputFact; prior: InputFact;
@@ -35,12 +36,13 @@ type Answer = {
   }[];
 };
 
-const bankNames: Record<Corpus, string> = {
-  demo: 'Maple Bank and Harbour Bank',
-  official: 'RBC and Scotiabank',
+const bankNames: Record<Corpus, string[]> = {
+  demo: ['Maple Bank', 'Harbour Bank'],
+  official: ['RBC', 'Scotiabank'],
 };
 
 const defaultQuarter = 'FY2025 Q2';
+const frenchQuarter = (period: string) => period.replace(/^FY(\d{4}) Q([1-4])$/, 'T$2 $1');
 
 function examples(corpus: Corpus, reports: Report[] = [], bank = '', quarter = '', baseline = '') {
   const bankReports = reports.filter((report) => !bank || report.institution === bank);
@@ -48,20 +50,49 @@ function examples(corpus: Corpus, reports: Report[] = [], bank = '', quarter = '
     ? defaultQuarter : bankReports[0]?.period ?? defaultQuarter);
   const periodBanks = new Set(bankReports.filter((report) => report.period === period)
     .map((report) => report.institution));
-  const preferredOrder = bankNames[corpus].split(' and ');
+  const preferredOrder = bankNames[corpus];
   const presentBanks = [...new Set([...preferredOrder, ...periodBanks])]
     .filter((name) => periodBanks.has(name));
-  const banks = bank || presentBanks.join(' and ') || bankNames[corpus];
+  const availableBanks = presentBanks.length ? presentBanks : preferredOrder;
+  const names = bank ? [bank] : availableBanks;
+  const banks = names.join(' and ');
+  const frenchBanks = names.join(' et ');
+  const frenchPeriod = frenchQuarter(period);
   const questions = [
-    { label: 'Net income YoY', question: `How did reported net income change year over year for ${banks} in ${period}?` },
-    { label: 'Revenue YoY', question: `How did total revenue change year over year for ${banks} in ${period}?` },
-    { label: 'Management explanation', question: `What did management attribute the change in reported net income for ${banks} in ${period} to?` },
-    { label: 'Uncovered quarter', question: `How did reported net income change year over year for ${banks} in FY2026 Q4?` },
+    {
+      label: 'Net income YoY',
+      en: `How did reported net income change year over year for ${banks} in ${period}?`,
+      fr: `Comment le bénéfice net déclaré a-t-il évolué sur un an pour ${frenchBanks} au ${frenchPeriod} ?`,
+    },
+    {
+      label: 'Revenue YoY',
+      en: `How did total revenue change year over year for ${banks} in ${period}?`,
+      fr: `Comment les revenus totaux ont-ils évolué sur un an pour ${frenchBanks} au ${frenchPeriod} ?`,
+    },
+    {
+      label: 'Management explanation',
+      en: `What did management attribute the change in reported net income for ${banks} in ${period} to?`,
+      fr: `Comment la direction a-t-elle expliqué la variation du bénéfice net déclaré pour ${frenchBanks} au ${frenchPeriod} ?`,
+    },
+    {
+      label: 'Uncovered quarter',
+      en: `How did reported net income change year over year for ${banks} in FY2026 Q4?`,
+      fr: `Comment le bénéfice net déclaré a-t-il évolué sur un an pour ${frenchBanks} au T4 2026 ?`,
+    },
   ];
   if (baseline) {
+    const frenchBaseline = frenchQuarter(baseline);
     questions.push(
-      { label: 'Net income across quarters', question: `How did reported net income change for ${banks} from ${baseline} to ${period}?` },
-      { label: 'Revenue across quarters', question: `How did total revenue change for ${banks} from ${baseline} to ${period}?` },
+      {
+        label: 'Net income across quarters',
+        en: `How did reported net income change for ${banks} from ${baseline} to ${period}?`,
+        fr: `Comment le bénéfice net déclaré a-t-il évolué pour ${frenchBanks} du ${frenchBaseline} au ${frenchPeriod} ?`,
+      },
+      {
+        label: 'Revenue across quarters',
+        en: `How did total revenue change for ${banks} from ${baseline} to ${period}?`,
+        fr: `Comment les revenus totaux ont-ils évolué pour ${frenchBanks} du ${frenchBaseline} au ${frenchPeriod} ?`,
+      },
     );
   }
   return questions;
@@ -87,7 +118,8 @@ const pdfLink = (path: string) => path.startsWith('/') ? '/api' + path : path;
 function App() {
   const [corpus, setCorpus] = useState<Corpus>('demo');
   const [mode, setMode] = useState<Mode>('keyword');
-  const [question, setQuestion] = useState(examples('demo')[0].question);
+  const [exampleLanguage, setExampleLanguage] = useState<ExampleLanguage>('en');
+  const [question, setQuestion] = useState(examples('demo')[0].en);
   const [reports, setReports] = useState<Report[]>([]);
   const [bank, setBank] = useState('');
   const [quarter, setQuarter] = useState('');
@@ -115,8 +147,13 @@ function App() {
         const rows = await request<Report[]>('/documents?corpus=' + corpus, { signal: controller.signal });
         if (controller.signal.aborted) return;
         setReports(rows);
-        setQuestion((current) => current === examples(corpus)[0].question
-          ? examples(corpus, rows)[0].question : current);
+        const initial = examples(corpus)[0];
+        const loaded = examples(corpus, rows)[0];
+        setQuestion((current) => {
+          if (current === initial.en) return loaded.en;
+          if (current === initial.fr) return loaded.fr;
+          return current;
+        });
       } catch (err) {
         if (!controller.signal.aborted) setReportError((err as Error).message);
       }
@@ -130,7 +167,7 @@ function App() {
     latestAsk.current?.abort();
     latestCitation.current?.abort();
     setCorpus(next);
-    setQuestion(examples(next)[0].question);
+    setQuestion(examples(next)[0][exampleLanguage]);
     setAnswer(null);
     setSelected(null);
     setReports([]);
@@ -142,25 +179,31 @@ function App() {
     setLoading(false);
   }
 
+  function changeExampleLanguage(next: ExampleLanguage) {
+    const currentExample = suggestions.find((item) => item[exampleLanguage] === question);
+    setExampleLanguage(next);
+    if (currentExample) setQuestion(currentExample[next]);
+  }
+
   function changeFilters(nextBank: string, nextQuarter: string) {
-    const currentExample = suggestions.findIndex((item) => item.question === question);
+    const currentExample = suggestions.findIndex((item) => item[exampleLanguage] === question);
     const nextBaseline = nextQuarter && baseline < nextQuarter ? baseline : '';
     setBank(nextBank);
     setQuarter(nextQuarter);
     setBaseline(nextBaseline);
     if (currentExample !== -1) {
       const choices = examples(corpus, reports, nextBank, nextQuarter, nextBaseline);
-      setQuestion((choices[currentExample] ?? choices[0]).question);
+      setQuestion((choices[currentExample] ?? choices[0])[exampleLanguage]);
     }
   }
 
   function changeBaseline(next: string) {
     setBaseline(next);
     const choices = examples(corpus, reports, bank, quarter, next);
-    const previous = suggestions.find((item) => item.question === question);
+    const previous = suggestions.find((item) => item[exampleLanguage] === question);
     const label = previous?.label === 'Revenue YoY' || previous?.label === 'Revenue across quarters'
       ? 'Revenue across quarters' : 'Net income across quarters';
-    setQuestion((choices.find((item) => item.label === label) ?? choices[0]).question);
+    setQuestion((choices.find((item) => item.label === label) ?? choices[0])[exampleLanguage]);
   }
 
   async function inspect(id: string) {
@@ -248,8 +291,15 @@ function App() {
             )}
             <label htmlFor="question">Ask about a quarterly report</label>
             <textarea id="question" maxLength={600} required rows={3} value={question} onChange={(event) => setQuestion(event.target.value)} />
-            <div className="samples" aria-label="Example questions">
-              {suggestions.map((item) => <button type="button" key={item.label} onClick={() => setQuestion(item.question)}>{item.label}</button>)}
+            <div className="example-controls">
+              <label htmlFor="example-language">Example language</label>
+              <select id="example-language" value={exampleLanguage} onChange={(event) => changeExampleLanguage(event.target.value as ExampleLanguage)}>
+                <option value="en">English</option>
+                <option value="fr" lang="fr">Français</option>
+              </select>
+            </div>
+            <div className="samples" role="group" aria-label="Example questions">
+              {suggestions.map((item) => <button type="button" key={item.label} onClick={() => setQuestion(item[exampleLanguage])}>{item.label}</button>)}
             </div>
             <div className="actions">
               <label>Search mode <select value={mode} onChange={(event) => setMode(event.target.value as Mode)}><option value="keyword">Keyword</option><option value="vector">Vector</option><option value="hybrid">Hybrid</option></select></label>

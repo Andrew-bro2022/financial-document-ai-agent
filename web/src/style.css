@@ -24,7 +24,8 @@ button:hover:not(:disabled):not([aria-pressed="true"]):not(.primary) { backgroun
 :focus-visible { outline: 2px solid #167c6b; outline-offset: 3px; }
 .ask > label { display: block; margin-bottom: 8px; font-weight: 700; }
 textarea { width: 100%; min-height: 90px; resize: vertical; border: 1px solid #b8cec2; border-radius: 8px; padding: 11px; color: inherit; font: inherit; line-height: 1.45; }
-.samples { margin: 10px 0 18px; }
+.example-controls { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: .84rem; }
+.samples { margin: 8px 0 18px; }
 .samples button { font-size: .83rem; }
 .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .actions label { font-size: .84rem; }
