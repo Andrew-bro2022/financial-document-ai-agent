@@ -1,8 +1,10 @@
 # Financial Document AI Agent
 
+[![Fixture checks on main](https://github.com/Andrew-bro2022/financial-document-ai-agent/actions/workflows/local-checks.yml/badge.svg?branch=main&event=push)](https://github.com/Andrew-bro2022/financial-document-ai-agent/actions/workflows/local-checks.yml)
+
 Compare reported net income and revenue for RBC, Scotiabank, TD, BMO and CIBC across FY2025 Q1–Q3. Select an amount to inspect its cited PDF page and source cell. When a comparison lacks enough evidence, the explorer identifies the affected bank and period. The workflow uses LangGraph, PostgreSQL with pgvector, FastAPI and React.
 
-[Run locally](#run-locally) · [Try three queries](#try-three-queries) · [Architecture](reports/architecture.md) · [Evaluation summary](reports/portfolio-evaluation.md#results-at-a-glance)
+[Latest release](https://github.com/Andrew-bro2022/financial-document-ai-agent/releases/latest) · [Run locally](#run-locally) · [Try three queries](#try-three-queries) · [Architecture](reports/architecture.md) · [Evaluation summary](reports/portfolio-evaluation.md#results-at-a-glance)
 
 ![FY2025 Q2 net income comparison for five Canadian banks with RBC source evidence](reports/demo-screenshot.png)
 

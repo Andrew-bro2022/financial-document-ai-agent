@@ -97,6 +97,8 @@ Clean-copy verification downloaded 12 PDFs directly. The BMO publisher connectio
 
 Fixture-only verification on Windows passed 57 tests with four expected skips for official PDFs and MiniLM. The fixture benchmark passed 15/15 statuses, 16/16 citations, 4/4 calculations and 3/3 evidence gaps. A simulated incorrect status caused the workflow gate to fail. The first public main push passed the fixture workflow on GitHub Actions. [Initial hosted run](https://github.com/Andrew-bro2022/financial-document-ai-agent/actions/runs/53106158633)
 
+Release verification used a clean clone of `v0.1.0`, locked dependencies and an isolated PostgreSQL volume. The production frontend build, first and repeat imports, English and French answer parity, cited PDF export, missing evidence response and 15-case fictional benchmark all passed. [v0.1.0 release](https://github.com/Andrew-bro2022/financial-document-ai-agent/releases/tag/v0.1.0)
+
 ## 8. Publisher edition checks
 
 - [x] Add a read-only publisher check for the existing FY2025 source manifest. Report matching hashes, changed editions and unavailable responses in JSON. Keep the reviewed manifest, local PDFs and active database versions intact.
