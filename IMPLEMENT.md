@@ -130,5 +130,8 @@ Verification: 67 Python tests, Ruff checks and both existing keyword benchmark s
 
 - [x] Support French questions for single facts, year-over-year comparisons, cross-quarter comparisons and management explanations. Resolve French bank aliases and quarter labels to the existing request model.
 - [x] Pair French questions with ten reviewed English cases. Check equivalent calculations, citations, partial answers and evidence gaps, and reject unsupported metrics, fiscal quarters and forecasts.
+- [x] Make French examples selectable in the browser. Preserve the selected bank, quarter and baseline when generating examples. Keep typed drafts in place when the example language changes.
 
 Verification: 73 Python tests, Ruff checks and both existing keyword benchmarks passed. All ten language pairs returned identical API results in keyword, vector and hybrid modes. Chrome verified a French RBC comparison and its original PDF link. The CLI produced the same cross-quarter result, and the MCP stdio test verified French input against the English fixture answer. [Language parity results](reports/portfolio-evaluation.md#english-and-french-query-parity)
+
+Browser preset verification passed the frontend production build and Chrome checks for English and French answer parity, draft preservation, corpus switching during report loading, both comparison metrics, management evidence, the uncovered-quarter response and the mobile layout.
