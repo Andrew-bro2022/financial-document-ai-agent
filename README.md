@@ -163,6 +163,8 @@ The original portfolio suite has 30 source-checked questions with 12 reserved as
 
 The default generation mode uses verified templates. For optional extractive generation, configure `FINANCIAL_AGENT_MODEL_URL` with an OpenAI-compatible chat completions endpoint, `FINANCIAL_AGENT_MODEL_ID` and an API key if required. Run `ask --generation model` or specify `"generation": "model"` in the API. The model receives the cited management excerpt and can select an exact explanatory sentence. The workflow validates the selected sentence and keeps numerical claims grounded in verified table cells. Model evaluation is a manual `--generation model` run using an endpoint you have configured.
 
+To compare both generation modes on the same labelled management cases, use `evaluate --suite portfolio --corpus all --mode keyword --management-only` and select `--generation template` or `--generation model`. The JSON reports source support, model requests, fallback rate, latency and provider-reported token usage. [Management generation evaluation](reports/portfolio-evaluation.md#management-generation-evaluation)
+
 ## Design and tests
 
 - Ingestion stores immutable report versions and a content hash. An atomic pointer switch publishes a validated version. Page provenance includes cell and row locations, plus the page and rectangle of the original column header.

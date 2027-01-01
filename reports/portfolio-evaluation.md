@@ -100,6 +100,19 @@ uv run --locked --extra vector python -m financial_agent evaluate --suite expand
 
 The optional model-assisted mode selects a source sentence and validates it against the cited excerpt. Its fallback behaviour was tested using a deterministic adapter. Run configured model inference manually with `--generation model` to measure it separately.
 
+## Management generation evaluation
+
+Compare both generation modes on the same eight labelled cases. The management-only filter includes questions with missing explanations. The keyword and template run matched 8/8 expected statuses, supported 8/8 returned claims, and handled 2/2 evidence gaps. Its sample answer latency on local PostgreSQL was 33.0 ms P50 and 80.4 ms P95.
+
+```powershell
+uv run --locked python -m financial_agent evaluate --suite portfolio --corpus all --mode keyword --management-only --generation template
+uv run --locked python -m financial_agent evaluate --suite portfolio --corpus all --mode keyword --management-only --generation model
+```
+
+The model command requires the [configured model endpoint](../README.md#search-and-evaluation). `generation_metrics` counts each attempted model request and measures its latency. The fallback rate uses the returned management claims for which model generation was attempted. Model quote support uses the same source-label checks as the overall citation score, so fallbacks cannot raise the model quote score. Token totals include only requests with reported usage, and each total gives its reporting request count. The cost field is `null` when model requests occurred and pricing is unknown.
+
+A controlled local HTTP endpoint validated the CLI and accounting on four fictional cases. Four requests produced two accepted source quotes and two template fallbacks. The returned claims and the evidence gap matched the labels. The endpoint reported usage for two requests, and the evaluation recorded the partial coverage. A real-model quality and cost benchmark awaits a configured endpoint.
+
 ## English and French query parity
 
 [Ten French questions](../eval/french.json) reference existing source-checked English cases. The four fictional and six official cases cover a single fact, year-over-year and cross-quarter comparisons, a supported management explanation, a partial explanation and missing reports. The parser resolves both versions to the same metric, institutions and canonical fiscal periods. The French set checks language parity on known cases.

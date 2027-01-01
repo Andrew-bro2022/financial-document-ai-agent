@@ -58,6 +58,9 @@ def main(argv=None) -> int:
     evaluate.add_argument("--suite", choices=["smoke", "portfolio", "expanded"], default="smoke")
     evaluate.add_argument("--corpus", choices=(*CORPORA, "all"), default="demo")
     evaluate.add_argument("--split", choices=["development", "holdout", "all"], default="all")
+    evaluate.add_argument(
+        "--management-only", action="store_true", help="Score only management explanation cases."
+    )
     for command in (ask, evaluate):
         command.add_argument("--generation", choices=["template", "model"], default="template")
     for command in (ask, demo, evaluate):
@@ -102,9 +105,17 @@ def main(argv=None) -> int:
                     reason,
                     generator,
                     expanded=args.suite == "expanded",
+                    management_only=args.management_only,
                 )
-            if args.corpus != "demo" or args.split != "all" or generator is not None:
-                raise ValueError("Use --suite portfolio for corpus, split or generation selection.")
+            if (
+                args.corpus != "demo"
+                or args.split != "all"
+                or generator is not None
+                or args.management_only
+            ):
+                raise ValueError(
+                    "Use --suite portfolio for corpus, split, scope or generation selection."
+                )
             return run_evaluation(conn, mode, model, reason)
 
         with connect() as conn:

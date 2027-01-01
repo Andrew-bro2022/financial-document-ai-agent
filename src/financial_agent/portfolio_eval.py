@@ -9,6 +9,7 @@ from time import perf_counter
 
 from .embeddings import MODEL_KEY, index_active_evidence
 from .evaluation import _percentile
+from .generation import QuoteSelector
 from .ingest import parse_amount
 from .models import ROOT
 from .retrieval import Retriever
@@ -134,26 +135,83 @@ def _matches_missing(expected, actual):
     return {item.get("institution") for item in actual} == set(expected)
 
 
+class MeasuredQuoteSelector:
+    """Record model requests and provider-reported usage during evaluation."""
+
+    def __init__(self, generator: QuoteSelector):
+        self.generator = generator
+        self.durations = []
+        self.responses = []
+
+    def select_quote(self, excerpt: str) -> tuple[str, dict]:
+        start = perf_counter()
+        try:
+            quote, info = self.generator.select_quote(excerpt)
+            self.responses.append(info)
+            return quote, info
+        finally:
+            self.durations.append((perf_counter() - start) * 1000)
+
+    def token_usage(self, key: str) -> dict:
+        values = [info.get(key) for info in self.responses]
+        reported = [value for value in values if type(value) is int and value >= 0]
+        return {"reported_requests": len(reported), "total": sum(reported) if reported else None}
+
+
+def _generation_metrics(counts, measurement: MeasuredQuoteSelector | None) -> dict:
+    durations = measurement.durations if measurement else []
+    selected = counts["model-selected-quote"]
+    fallback = counts["template-fallback"]
+    returned = selected + fallback
+    return {
+        "model_requests": len(durations),
+        "returned_model_quotes": selected,
+        "returned_template_fallbacks": fallback,
+        "returned_template_quotes": counts["template"],
+        "fallback_rate": round(fallback / returned, 4) if returned else None,
+        "model_quote_support": {"passed": counts["supported_model_quotes"], "total": selected},
+        "model_request_ms": {
+            "p50": _percentile(durations, 0.5) if durations else None,
+            "p95": _percentile(durations, 0.95) if durations else None,
+        },
+        "reported_token_usage": {
+            key: measurement.token_usage(key) if measurement else None
+            for key in ("input_tokens", "output_tokens")
+        },
+    }
+
+
 def evaluate_portfolio(
-    conn, corpus, split, mode, model, mode_reason, generator=None, *, expanded=False
+    conn,
+    corpus,
+    split,
+    mode,
+    model,
+    mode_reason,
+    generator=None,
+    *,
+    expanded=False,
+    management_only=False,
 ):
     label_file = "expanded.json" if expanded else "portfolio.json"
     labels = json.loads((ROOT / "eval" / label_file).read_text(encoding="utf-8"))
     cases = [
-        case
+        (case, parse_question(case["question"], case["corpus"]))
         for case in labels
         if corpus in {"all", case["corpus"]} and split in {"all", case["split"]}
     ]
+    if management_only:
+        cases = [(case, request) for case, request in cases if request.intent == "management"]
     if not cases:
-        raise ValueError("No labelled cases match the selected corpus and split.")
+        raise ValueError("No labelled cases match the selected corpus, split and question scope.")
+    measurement = MeasuredQuoteSelector(generator) if generator is not None else None
     if model is not None:
-        for scope in sorted({case["corpus"] for case in cases}):
+        for scope in sorted({case["corpus"] for case, _ in cases}):
             index_active_evidence(conn, model, scope)
     retriever = Retriever(conn, mode, model)
     counts = Counter()
     recall, recall_ten, retrieval_ms, response_ms, failures = [], [], [], [], []
-    for case in cases:
-        request = parse_question(case["question"], case["corpus"])
+    for case, request in cases:
         queries = request.subqueries()
         if request.baseline:
             queries = [
@@ -183,7 +241,7 @@ def evaluate_portfolio(
             model,
             mode_reason=mode_reason,
             corpus=case["corpus"],
-            generator=generator,
+            generator=measurement,
         )
         response_ms.append((perf_counter() - start) * 1000)
         by_bank = {label["institution"]: label for label in case["expected"]}
@@ -193,6 +251,13 @@ def evaluate_portfolio(
         ]
         counts["claims"] += len(hits)
         counts["supported"] += sum(hits)
+        if request.intent == "management":
+            for claim, supported in zip(answer["claims"], hits, strict=True):
+                generation = claim.get("generation", "template")
+                counts[generation] += 1
+                counts["supported_model_quotes"] += (
+                    generation == "model-selected-quote" and supported
+                )
         counts["status"] += answer["status"] == case["status"]
         missing_matches = _matches_missing(case.get("missing", []), answer["missing"])
         if case["kind"] == "missing":
@@ -230,13 +295,16 @@ def evaluate_portfolio(
                     **({"retrieval_missing_at_10": sorted(required - top_ten)} if expanded else {}),
                 }
             )
+    generation_metrics = _generation_metrics(counts, measurement)
     return {
         "suite": "expanded-v1" if expanded else "portfolio-v1",
         "corpus": corpus,
         "split": split,
+        "question_scope": "management" if management_only else "all",
         "retrieval_mode": mode,
         "mode_reason": mode_reason,
-        "generation_requested": "model" if generator else "template",
+        "generation_requested": "model" if measurement is not None else "template",
+        "generation_metrics": generation_metrics,
         "embedding_model": MODEL_KEY if model else None,
         "cases": len(cases),
         "recall_at_5": round(sum(recall) / len(recall), 4) if recall else None,
@@ -262,6 +330,6 @@ def evaluate_portfolio(
             "p95": _percentile(retrieval_ms, 0.95),
         },
         "answer_ms": {"p50": _percentile(response_ms, 0.5), "p95": _percentile(response_ms, 0.95)},
-        "external_inference_cost": 0 if generator is None else None,
+        "external_inference_cost": None if generation_metrics["model_requests"] else 0,
         "failures": failures,
     }

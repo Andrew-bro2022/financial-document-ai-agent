@@ -3,11 +3,16 @@
 import json
 import os
 from dataclasses import dataclass
+from typing import Protocol
 
 import httpx
 from dotenv import load_dotenv
 
 from .models import ROOT
+
+
+class QuoteSelector(Protocol):
+    def select_quote(self, excerpt: str) -> tuple[str, dict]: ...
 
 
 @dataclass(frozen=True)
